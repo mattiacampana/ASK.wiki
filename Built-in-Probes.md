@@ -26,48 +26,54 @@
     * [Installed](#InstalledAppsProbe)
     * [Running](#RunningAppsProbe)
 
-## <a name="AudioProbe"></a>AudioProbe
+# General Information
 
-Monitors different events related to the audio system.
+### <a name="AudioProbe"></a>AudioProbe
+
+Monitors different events related to the audio system, e.g., the current
+music volume level, if the speaker is on, or if a pair of headset is
+connected to the local device.
 
 #### Returns
 
-Returns the following list of values:
+Returns the following values:
 
-NAME                | Value and Description
---------------------|--------------------------------------------
-RING_MODE           | _0_ (Silent), _1_ (Vibrate), _2_ (Normal)
-ALARM_VOLUME        | _\[0, 1\]_ Current volume level of the alarm.
-MUSIC_VOLUME        | _\[0, 1\]_ Current volume level of the music.
-NOTIFICATION_VOLUME | _\[0, 1\]_ Current volume level of the notifications.
-BT_SCO              | _TRUE/FALSE_ if a Bluetooth SCO device is connected.
-MIC_MUTE            | _TRUE/FALSE_ if the microphone is mute.
-MUSIC_ON            | _TRUE/FALSE_ if the music is on.
-SPEAKER_ON          | _TRUE/FALSE_ if the speaker is on.
-HEADSET             | _TRUE/FALSE_ if the headset (bot wired and Bluetooth) are connected
+NAME                | Value                                 | Description
+--------------------|---------------------------------------|--------------------------------------------------
+RING_MODE           | 0 (Silent), 1 (Vibrate), 2 (Normal)   | Ring mode
+ALARM_VOLUME        | \[0, 1\]                              | Alarm volume level
+MUSIC_VOLUME        | \[0, 1\]                              | Music volume level
+NOTIFICATION_VOLUME | \[0, 1\]                              | Notifications volume level
+BT_SCO              | TRUE / FALSE                          | If a Bluetooth SCO device is connected
+MIC_MUTE            | TRUE / FALSE                          | If microphone is mute
+MUSIC_ON            | TRUE / FALSE                          | If music is on
+SPEAKER_ON          | TRUE / FALSE                          | If speaker is on
+HEADSET             | TRUE / FALSE                          | If headset (bot wired and Bluetooth) is connected
 
 
-## <a name="BatteryProbe"></a>BatteryProbe
+### <a name="BatteryProbe"></a>BatteryProbe
 
 Monitors the battery status.
 
 #### Returns
 
-Returns the following list of values:
+Returns the following values:
 
-NAME                | Value and Description
---------------------|--------------------------------------------
-BATTERY_PCT         | _\[0, 1\]_ Current battery level in percentage.
-CHARGING            | _TRUE/FALSE_ if the device is charging.
-USB_CHARGE          | _TRUE/FALSE_ if the device is charging through an USB cable.
-AC_CHARGE           | _TRUE/FALSE_ if the device is charging through an AC charger.
-WIRELESS_CHARGE     | _TRUE/FALSE_ if the device is charging through a Wireless charger.
+NAME                | Value                 | Description
+--------------------|-----------------------|--------------------
+BATTERY_PCT         | \[0, 1\]              | Current battery level
+CHARGING            | TRUE / FALSE          | If the device is charging
+USB_CHARGE          | TRUE / FALSE          | If the device is charging through an USB cable
+AC_CHARGE           | TRUE / FALSE          | If the device is charging through an AC charger
+WIRELESS_CHARGE     | TRUE / FALSE          | If the device is charging through a Wireless charger
 
 
-## <a name="HardwareInfoProbe"></a>HardwareInfoProbe
+### <a name="HardwareInfoProbe"></a>HardwareInfoProbe
 
-Fetches different information related to the device's hardware.
-Some information can be used to uniquely identify the user/device.
+Reads different information related to the device's hardware, e.g., the
+Wi-Fi Mac Address, the phone model, or the phone number associated to
+the SIM card.
+These information can be used to uniquely identify the user/device.
 
 #### Required Permissions
 
@@ -83,7 +89,7 @@ android.permission.INTERNET
 
 Returns the following information:
 
-NAME                | Value and Description
+NAME                | Description
 --------------------|--------------------------------------------
 ANDROID_ID          | A 64-bit number, unique to each combination of app-signing key, user, and device. This is only available on Android API >= 26.
 WI_FI_MAC           | The MAC address associated to the Wi-Fi interface
@@ -93,9 +99,10 @@ BRAND               | The device's brand
 MODEL               | The device's model
 MANUFACTURER        | The device's manufacturer
 DEVICE_ID           | The unique device ID (i.e., the IMEI for GSM and the MEID or ESN for CDMA phones)
+PHONE_NUMBER        | The phone number associated to the SIM card.
 
 
-## <a name="DisplayProbe"></a>DisplayProbe
+### <a name="DisplayProbe"></a>DisplayProbe
 
 Monitors the display status.
 
@@ -109,7 +116,10 @@ STATE               | _0_ (UNKNOWN), _1_ (OFF), _2_ (ON), _3_ (DOZE), _4_ (DOZE_
 ROTATION            | _0_ (NO_ROTATION), _1_ (ROTATION_90), _2_ (ROTATION_180), _3_ (ROTATION_270). See the Android's [getRotation()](https://developer.android.com/reference/android/view/Display.html#getRotation()) method.
 
 
-## <a name="CellInfoProbe"></a>CellInfoProbe
+# Telephony Probes
+
+
+### <a name="CellInfoProbe"></a>CellInfoProbe
 
 Monitors all observed cell information from all radios on the device
 including the primary and neighboring cells.
@@ -132,7 +142,7 @@ BS_ID               | The Base Station ID. Refer to the [android.telephony.CellI
 SIGNAL_LEVEL        | The signal strength as dBm.
 
 
-## <a name="CallsProbe"></a>CallsProbe
+### <a name="CallsProbe"></a>CallsProbe
 
 Monitors both incoming and outgoing phone calls.
 
@@ -153,7 +163,10 @@ PHONE_NUMBER        | Phone number
 INCOMING            | _TRUE/FALSE_ if it is an incoming call
 
 
-## <a name="CalendarProbe"></a>CalendarProbe
+# Calendar
+
+
+### <a name="CalendarProbe"></a>CalendarProbe
 
 Monitors the calendar events.
 
@@ -177,7 +190,7 @@ LOCATION            | Location of the event (if present)
 ALL_DAY             | _TRUE/FALSE_ if the event lasts all the day
 
 
-## <a name="CurrentEventsProbe"></a>CurrentEventsProbe
+### <a name="CurrentEventsProbe"></a>CurrentEventsProbe
 
 Monitors only the calendar events that are active at that time.
 
@@ -200,7 +213,10 @@ LOCATION            | Location of the event (if present)
 ALL_DAY             | _TRUE/FALSE_ if the event lasts all the day
 
 
-## <a name="BluetoothConnProbe"></a>BluetoothConnProbe
+# Bluetooth
+
+
+### <a name="BluetoothConnProbe"></a>BluetoothConnProbe
 
 Monitors the connections to bluetooth devices.
 
@@ -220,7 +236,7 @@ ADDRESS             | The device's Bluetooth MAC address.
 BT_CLASS            | The device's [Bluetooth class](https://developer.android.com/reference/android/bluetooth/BluetoothClass.Device.html).
 
 
-## <a name="BluetoothScanProbe"></a>BluetoothScanProbe
+### <a name="BluetoothScanProbe"></a>BluetoothScanProbe
 
 Continuously performs Bluetooth scans to discover other devices in
 proximity.
@@ -242,7 +258,10 @@ ADDRESS             | The device's Bluetooth MAC address.
 BT_CLASS            | The device's [Bluetooth class](https://developer.android.com/reference/android/bluetooth/BluetoothClass.Device.html).
 
 
-## <a name="WiFiP2PProbe"></a>WiFiP2PProbe
+# Wi-Fi
+
+
+### <a name="WiFiP2PProbe"></a>WiFiP2PProbe
 
 Continuously performs Wi-Fi P2P scans to discover other devices in
 proximity.
@@ -263,7 +282,7 @@ NAME                | Value and Description
 ADDRESS             | The Wi-Fi P2P Mac address
 
 
-## <a name="WiFiProbe"></a>WiFiProbe
+### <a name="WiFiProbe"></a>WiFiProbe
 
 Continuously performs Wi-Fi scans to discover Access Points in proximity.
 
@@ -289,7 +308,10 @@ FREQUENCY           | The primary 20 MHz frequency (in MHz) of the channel over 
 CONNECTED           | _TRUE/FALSE_ if the device is currently connected to the Access Point
 
 
-## <a name="ActivityRecognitionProbe"></a>ActivityRecognitionProbe
+# Sensors
+
+
+### <a name="ActivityRecognitionProbe"></a>ActivityRecognitionProbe
 
 Monitors the current user activity using the Android's [Activity
 Recognition API](https://developers.google.com/location-context/activity-recognition/).
@@ -331,7 +353,7 @@ WALKING       | The device is on a user who is walking.
 UNKNOWN       | Unable to detect the current activity.
 
 
-## <a name="EnvironmentSensorProbe"></a>EnvironmentSensorProbe
+### <a name="EnvironmentSensorProbe"></a>EnvironmentSensorProbe
 
 Monitors sensors that measure various environmental parameters, such as
 ambient air temperature and pressure, illumination, and humidity.
@@ -378,7 +400,7 @@ Therefore, for each reading, this probe returns an array of
 4 (Sensors' dimensions) * 14 (Statistics) = **56 elements**.
 
 
-## <a name="MotionSensorsProbe"></a>MotionSensorsProbe
+### <a name="MotionSensorsProbe"></a>MotionSensorsProbe
 
 Monitors sensors that measure acceleration forces and rotational forces
 along three axes. This category includes accelerometers, gravity
@@ -427,7 +449,7 @@ Therefore, for each reading, this probe returns an array of
 15 (Sensors' dimensions) * 14 (Statistics) = **210 elements**.
 
 
-## <a name="PositionSensorProbe"></a>PositionSensorProbe
+### <a name="PositionSensorProbe"></a>PositionSensorProbe
 
 Monitors sensors that measure the physical position of a device. This
 category includes orientation sensors and magnetometers.
@@ -474,7 +496,10 @@ Therefore, for each reading, this probe returns an array of
 10 (Sensors' dimensions) * 14 (Statistics) = **140 elements**.
 
 
-## <a name="InstalledAppsProbe"></a>InstalledAppsProbe
+# Applications
+
+
+### <a name="InstalledAppsProbe"></a>InstalledAppsProbe
 
 Monitors the installed applications.
 
@@ -487,7 +512,7 @@ NAME                | Value and Description
 PKG_NAME            | Name of the application's package
 
 
-## <a name="RunningAppsProbe"></a>RunningAppsProbe
+### <a name="RunningAppsProbe"></a>RunningAppsProbe
 
 Monitors the running applications.
 
@@ -499,5 +524,3 @@ NAME                | Value and Description
 --------------------|--------------------------------------------
 NAME                | Process name
 IMPORTANCE          | Level of importance as defined in [RunningAppProcessInfo](https://developer.android.com/reference/android/app/ActivityManager.RunningAppProcessInfo.html#importance), e.g., if the app is in foreground or background mode.
-
-
