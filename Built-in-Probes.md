@@ -62,10 +62,7 @@ Returns the following values:
 NAME                | Value                 | Description
 --------------------|-----------------------|--------------------
 BATTERY_PCT         | \[0, 1\]              | Current battery level
-CHARGING            | TRUE / FALSE          | If the device is charging
-USB_CHARGE          | TRUE / FALSE          | If the device is charging through an USB cable
-AC_CHARGE           | TRUE / FALSE          | If the device is charging through an AC charger
-WIRELESS_CHARGE     | TRUE / FALSE          | If the device is charging through a Wireless charger
+PLUGGED             | TRUE / FALSE          | If the device is connected USB cable
 
 
 ### <a name="HardwareInfoProbe"></a>HardwareInfoProbe
